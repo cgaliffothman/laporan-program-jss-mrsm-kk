@@ -32,27 +32,30 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-direction: column; /* Mengubah flex-direction agar teks berada di bawah logo */
             margin-bottom: 20px;
-            border-bottom: 2px solid #0056b3; /* Garis bawah biru untuk header */
+            border-bottom: 2px solid #800000; /* Maroon gelap */
             padding-bottom: 10px;
+            text-align: center; /* Memastikan teks di tengah */
         }
         .header img {
             width: 70px; /* Ukuran logo MRSM */
             height: auto;
-            margin-right: 15px;
+            margin-bottom: 10px; /* Menambah jarak antara logo dan teks */
         }
         .header h1 {
             font-size: 24px;
-            color: #0056b3;
+            color: #000080; /* Biru tua */
             text-align: center;
             margin: 0;
+            line-height: 1.2; /* Menyesuaikan jarak baris untuk judul */
         }
         .section-title {
             font-size: 20px;
-            color: #0056b3;
+            color: #800000; /* Maroon gelap */
             margin-top: 25px;
             margin-bottom: 10px;
-            border-bottom: 1px solid #eee; /* Garis bawah tipis untuk judul bagian */
+            border-bottom: 1px solid #dcdcdc; /* Abu-abu terang */
             padding-bottom: 5px;
         }
         .content {
@@ -114,9 +117,32 @@
             object-fit: contain; /* Memastikan gambar sesuai dalam batas tanpa terdistorsi */
             display: none; /* Sembunyikan img sampai ada gambar yang diupload */
         }
+        .signature-pad {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            background-color: #ffffff; /* Latar belakang putih untuk kanvas tandatangan */
+        }
+        .signature-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .signature-controls button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            background-color: #000080; /* Biru tua */
+            color: white;
+        }
+        .signature-controls button:hover {
+            background-color: #000066; /* Biru tua lebih gelap */
+        }
         .prepared-by {
             margin-top: 30px;
-            border-top: 1px solid #eee; /* Garis atas tipis */
+            border-top: 1px solid #dcdcdc; /* Garis atas tipis */
             padding-top: 15px;
         }
         .footer {
@@ -124,6 +150,36 @@
             margin-top: 30px;
             font-size: 12px;
             color: #666;
+        }
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px; /* Jarak dari konten di atasnya */
+            padding-top: 20px;
+            border-top: 1px solid #dcdcdc; /* Garis atas untuk memisahkan butang */
+        }
+        .action-buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+        .action-buttons button.save-button {
+            background-color: #800000; /* Maroon */
+        }
+        .action-buttons button.save-button:hover {
+            background-color: #660000; /* Maroon lebih gelap */
+        }
+        .action-buttons button.print-button {
+            background-color: #000080; /* Biru tua */
+        }
+        .action-buttons button.print-button:hover {
+            background-color: #000066; /* Biru tua lebih gelap */
         }
 
         /* Gaya khusus untuk pencetakan (PDF) */
@@ -153,14 +209,27 @@
             .image-placeholder img {
                 display: block !important; /* Pastikan gambar tampil saat dicetak */
             }
+            .signature-pad, .signature-controls {
+                display: none; /* Sembunyikan kanvas tandatangan dan kontrolnya saat dicetak */
+            }
+            #printedSignature {
+                display: block !important; /* Tampilkan gambar tandatangan saat dicetak */
+                border: 1px solid #ccc; /* Berikan border pada tandatangan yang dicetak */
+                margin-top: 10px; /* Tambah jarak sedikit */
+            }
+            .action-buttons {
+                display: none; /* Sembunyikan butang tindakan saat dicetak */
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <!-- Action buttons are now below the content sections -->
+
         <div class="header">
             <img src="https://upload.wikimedia.org/wikipedia/ms/thumb/3/3b/MRSM_Logo.jpg/250px-MRSM_Logo.jpg" alt="MRSM Logo">
-            <h1>Laporan Program Jabatan Sains Sosial, MRSM Kota Kinabalu</h1>
+            <h1>Laporan Program Jabatan Sains Sosial<br>MRSM Kota Kinabalu</h1>
         </div>
 
         <div class="content">
@@ -272,6 +341,20 @@ Tindakan: Dicadangkan untuk menjadikan program ini acara tahunan dengan penambah
                     <option value="Guru">Guru</option>
                 </select>
             </div>
+            <div class="content">
+                <label>Tandatangan Pelapor:</label>
+                <canvas id="signatureCanvas" class="signature-pad" width="300" height="100"></canvas>
+                <div class="signature-controls">
+                    <button type="button" id="clearSignature">Padam Tandatangan</button>
+                </div>
+                <img id="printedSignature" src="" alt="Tandatangan Pelapor" style="display:none; width:300px; height:100px;">
+            </div>
+        </div>
+        
+        <!-- Action buttons moved here, below the signature section -->
+        <div class="action-buttons">
+            <button class="save-button" onclick="saveReportData()">Simpan Data Laporan</button>
+            <button class="print-button" onclick="window.print()">Cetak / Simpan sebagai PDF</button>
         </div>
 
         <div class="footer">
@@ -309,7 +392,129 @@ Tindakan: Dicadangkan untuk menjadikan program ini acara tahunan dengan penambah
             const month = String(today.getMonth() + 1).padStart(2, '0'); // Tambah '0' di depan jika 1 digit
             const day = String(today.getDate()).padStart(2, '0'); // Tambah '0' di depan jika 1 digit
             document.getElementById('programDate').value = `${year}-${month}-${day}`;
+
+            // Inisialisasi Kanvas Tandatangan
+            const canvas = document.getElementById('signatureCanvas');
+            const ctx = canvas.getContext('2d');
+            let drawing = false;
+            let lastX = 0;
+            let lastY = 0;
+
+            // Setel gaya garis untuk tandatangan
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#000000'; // Warna tandatangan hitam
+
+            function draw(e) {
+                if (!drawing) return;
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                // Handle both mouse and touch events
+                const clientX = e.clientX || e.touches[0].clientX;
+                const clientY = e.clientY || e.touches[0].clientY;
+                const rect = canvas.getBoundingClientRect();
+                ctx.lineTo(clientX - rect.left, clientY - rect.top);
+                ctx.stroke();
+                [lastX, lastY] = [clientX - rect.left, clientY - rect.top];
+            }
+
+            canvas.addEventListener('mousedown', (e) => {
+                drawing = true;
+                const rect = canvas.getBoundingClientRect();
+                [lastX, lastY] = [e.clientX - rect.left, e.clientY - rect.top];
+            });
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', () => drawing = false);
+            canvas.addEventListener('mouseout', () => drawing = false);
+
+            // Event listener untuk sentuhan (touch events)
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault(); // Mencegah scrolling
+                drawing = true;
+                const rect = canvas.getBoundingClientRect();
+                [lastX, lastY] = [e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top];
+            });
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault(); // Mencegah scrolling
+                draw(e);
+            });
+            canvas.addEventListener('touchend', () => drawing = false);
+
+            // Fungsi untuk membersihkan tandatangan
+            document.getElementById('clearSignature').addEventListener('click', () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            });
+
+            // Persiapan tandatangan untuk dicetak
+            window.onbeforeprint = () => {
+                const printedSignature = document.getElementById('printedSignature');
+                // Hanya konversi jika ada tandatangan di kanvas
+                if (!ctx.getImageData(0, 0, canvas.width, canvas.height).data.every(pixel => pixel === 0)) { // Periksa jika kanvas tidak kosong
+                    printedSignature.src = canvas.toDataURL(); // Konversi kanvas ke gambar Base64
+                    printedSignature.style.display = 'block';
+                } else {
+                    printedSignature.src = ""; // Kosongkan jika tidak ada tandatangan
+                    printedSignature.style.display = 'none';
+                }
+            };
+
+            // Reset setelah mencetak (opsional, untuk memastikan tampilan layar kembali normal)
+            window.onafterprint = () => {
+                const printedSignature = document.getElementById('printedSignature');
+                printedSignature.src = ""; // Hapus gambar tandatangan dari elemen tersembunyi
+                printedSignature.style.display = 'none';
+            };
         });
+
+        // Fungsi untuk menyimpan semua data laporan sebagai JSON
+        function saveReportData() {
+            const reportData = {
+                programName: document.getElementById('programName').value,
+                programDate: document.getElementById('programDate').value,
+                programTime: document.getElementById('programTime').value,
+                programLocation: document.getElementById('programLocation').value,
+                objective: document.getElementById('objective').value,
+                participants: document.getElementById('participants').value,
+                summary: document.getElementById('summary').value,
+                preparedByName: document.getElementById('preparedByName').value,
+                preparedByPosition: document.getElementById('preparedByPosition').value,
+                images: [],
+                signature: ''
+            };
+
+            // Kumpulkan data gambar
+            for (let i = 1; i <= 3; i++) {
+                const imgElement = document.getElementById(`previewImage${i}`);
+                if (imgElement.src && imgElement.src !== window.location.href) { // Pastikan src bukan kosong atau URL halaman
+                    reportData.images.push(imgElement.src);
+                }
+            }
+
+            // Kumpulkan data tandatangan
+            const signatureCanvas = document.getElementById('signatureCanvas');
+            const ctx = signatureCanvas.getContext('2d');
+            if (!ctx.getImageData(0, 0, signatureCanvas.width, signatureCanvas.height).data.every(pixel => pixel === 0)) { // Periksa jika kanvas tidak kosong
+                reportData.signature = signatureCanvas.toDataURL();
+            }
+
+            // Buat Blob dari data JSON
+            const dataStr = JSON.stringify(reportData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+
+            // Buat link download
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'laporan_program_mrs_kk.json';
+            document.body.appendChild(a); // Perlu ditambahkan ke DOM untuk dapat di-klik
+            a.click(); // Klik link secara programatik
+            document.body.removeChild(a); // Hapus link setelah di-klik
+            URL.revokeObjectURL(url); // Hapus URL objek
+            
+            // Optional: Beri tahu pengguna bahwa data telah disimpan
+            // Anda bisa menggunakan modal kustom sebagai ganti alert()
+            // alert('Data laporan telah disimpan sebagai laporan_program_mrs_kk.json');
+        }
     </script>
 </body>
 </html>
