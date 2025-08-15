@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Program Jabatan Sains Sosial MRSM Kota Kinabalu</title>
+    <style>
+        /* Gaya untuk tampilan di layar dan saat dicetak */
+        @page {
+            size: A4; /* Ukuran kertas A4 */
+            margin: 20mm; /* Margin halaman */
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            -webkit-print-color-adjust: exact; /* Memastikan warna latar belakang dicetak dengan tepat */
+        }
+        .container {
+            width: 100%;
+            max-width: 210mm; /* Lebar standar A4 */
+            min-height: 297mm; /* Tinggi standar A4 */
+            margin: 0 auto;
+            padding: 15mm;
+            box-sizing: border-box;
+            background: #fff;
+            box-shadow: 0 0 5mm rgba(0,0,0,0.1); /* Efek bayangan untuk tampilan di layar */
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #0056b3; /* Garis bawah biru untuk header */
+            padding-bottom: 10px;
+        }
+        .header img {
+            width: 70px; /* Ukuran logo MRSM */
+            height: auto;
+            margin-right: 15px;
+        }
+        .header h1 {
+            font-size: 24px;
+            color: #0056b3;
+            text-align: center;
+            margin: 0;
+        }
+        .section-title {
+            font-size: 20px;
+            color: #0056b3;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee; /* Garis bawah tipis untuk judul bagian */
+            padding-bottom: 5px;
+        }
+        .content {
+            margin-bottom: 20px;
+        }
+        .content label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .content input[type="text"],
+        .content input[type="date"],
+        .content input[type="time"],
+        .content select,
+        .content textarea {
+            width: calc(100% - 12px); /* Sesuaikan lebar dengan padding dan border */
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box; /* Pastikan padding dan border masuk dalam ukuran elemen */
+        }
+        .content textarea {
+            min-height: 80px;
+            resize: vertical; /* Memungkinkan pengguna mengubah ukuran textarea secara vertikal */
+        }
+        .image-placeholder {
+            width: 100%;
+            height: 150px;
+            background-color: #f0f0f0;
+            border: 1px dashed #bbb;
+            display: flex;
+            flex-direction: column; /* Untuk menempatkan label di atas gambar */
+            justify-content: center;
+            align-items: center;
+            color: #888;
+            margin-bottom: 15px;
+            font-size: 14px;
+            text-align: center;
+            cursor: pointer; /* Menunjukkan bahwa area ini dapat diklik */
+            overflow: hidden; /* Sembunyikan konten yang melampaui batas */
+        }
+        .image-placeholder input[type="file"] {
+            display: none; /* Sembunyikan input file default */
+        }
+        .image-placeholder label {
+            cursor: pointer;
+            padding: 5px 10px;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            background-color: #e0e0e0;
+            font-weight: normal;
+            display: block; /* Pastikan label tampil sebagai blok */
+        }
+        .image-placeholder img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; /* Memastikan gambar sesuai dalam batas tanpa terdistorsi */
+            display: none; /* Sembunyikan img sampai ada gambar yang diupload */
+        }
+        .prepared-by {
+            margin-top: 30px;
+            border-top: 1px solid #eee; /* Garis atas tipis */
+            padding-top: 15px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Gaya khusus untuk pencetakan (PDF) */
+        @media print {
+            body {
+                background: none; /* Hilangkan latar belakang saat dicetak */
+            }
+            .container {
+                box-shadow: none; /* Hilangkan bayangan saat dicetak */
+                margin: 0;
+                padding: 0;
+                min-height: auto; /* Memastikan konten tidak terpotong di halaman A4 */
+            }
+            input, select, textarea {
+                border: none !important; /* Hilangkan border input saat dicetak */
+                padding: 0 !important; /* Hilangkan padding input saat dicetak */
+                background: none !important; /* Hilangkan latar belakang input saat dicetak */
+                -webkit-print-color-adjust: exact; /* Penting untuk mencetak isi input */
+            }
+            .image-placeholder label {
+                display: none; /* Sembunyikan tombol upload saat dicetak */
+            }
+            .image-placeholder {
+                background-color: transparent; /* Hilangkan latar belakang placeholder gambar */
+                border: none; /* Hilangkan border placeholder gambar */
+            }
+            .image-placeholder img {
+                display: block !important; /* Pastikan gambar tampil saat dicetak */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://upload.wikimedia.org/wikipedia/ms/thumb/3/3b/MRSM_Logo.jpg/250px-MRSM_Logo.jpg" alt="MRSM Logo">
+            <h1>Laporan Program Jabatan Sains Sosial, MRSM Kota Kinabalu</h1>
+        </div>
+
+        <div class="content">
+            <label for="programName">Nama Program:</label>
+            <input type="text" id="programName" value="Program Pendedahan Sejarah Tempatan">
+        </div>
+
+        <div class="content">
+            <label for="programDate">Tarikh:</label>
+            <input type="date" id="programDate">
+        </div>
+
+        <div class="content">
+            <label for="programTime">Masa:</label>
+            <input type="time" id="programTime" value="09:00">
+        </div>
+
+        <div class="content">
+            <label for="programLocation">Tempat:</label>
+            <select id="programLocation">
+                <option value="Jabatan Sains Sosial">Jabatan Sains Sosial</option>
+                <option value="Gizmo">Gizmo</option>
+                <option value="Bilik Mesyuarat">Bilik Mesyuarat</option>
+                <option value="DK1">DK1</option>
+            </select>
+        </div>
+
+        <h2 class="section-title">Objektif</h2>
+        <div class="content">
+            <textarea id="objective" placeholder="Masukkan objektif program di sini.">
+1. Mendedahkan pelajar kepada sejarah dan budaya tempatan yang kaya.
+2. Meningkatkan apresiasi pelajar terhadap warisan kebangsaan.
+3. Mengembangkan kemahiran penyelidikan dan analisis sejarah dalam kalangan pelajar.
+            </textarea>
+        </div>
+
+        <h2 class="section-title">Orang yang Terlibat</h2>
+        <div class="content">
+            <textarea id="participants" placeholder="Senaraikan orang atau kumpulan yang terlibat di sini.">
+- 50 Pelajar Tingkatan 4 MRSM Kota Kinabalu
+- 5 Guru Jabatan Sains Sosial
+- 2 Penceramah Jemputan dari Jabatan Muzium Sabah
+            </textarea>
+        </div>
+
+        <h2 class="section-title">Rumusan Aktiviti/Program</h2>
+        <div class="content">
+            <textarea id="summary" placeholder="Nyatakan dapatan dan tindakan dari aktiviti/program ini.">
+Dapatan: Program berjalan dengan lancar dan mendapat sambutan positif daripada pelajar. Sesi ceramah interaktif dan lawatan maya ke tapak sejarah sangat berkesan. Pelajar menunjukkan kefahaman yang lebih mendalam tentang topik yang dibincangkan.
+
+Tindakan: Dicadangkan untuk menjadikan program ini acara tahunan dengan penambahan modul lawatan fizikal ke lokasi bersejarah sebenar. Kerjasama dengan Jabatan Muzium Sabah akan diteruskan untuk program akan datang.
+            </textarea>
+        </div>
+
+        <h2 class="section-title">Gambar Aktiviti</h2>
+        <div class="content">
+            <div class="image-placeholder" onclick="document.getElementById('imageUpload1').click()">
+                <img id="previewImage1" src="" alt="Gambar Aktiviti 1">
+                <label for="imageUpload1" id="labelImage1">Klik untuk Muat Naik Gambar 1</label>
+                <input type="file" id="imageUpload1" accept="image/*" onchange="previewFile(this, 'previewImage1', 'labelImage1')">
+            </div>
+            <div class="image-placeholder" onclick="document.getElementById('imageUpload2').click()">
+                <img id="previewImage2" src="" alt="Gambar Aktiviti 2">
+                <label for="imageUpload2" id="labelImage2">Klik untuk Muat Naik Gambar 2</label>
+                <input type="file" id="imageUpload2" accept="image/*" onchange="previewFile(this, 'previewImage2', 'labelImage2')">
+            </div>
+            <div class="image-placeholder" onclick="document.getElementById('imageUpload3').click()">
+                <img id="previewImage3" src="" alt="Gambar Aktiviti 3">
+                <label for="imageUpload3" id="labelImage3">Klik untuk Muat Naik Gambar 3</label>
+                <input type="file" id="imageUpload3" accept="image/*" onchange="previewFile(this, 'previewImage3', 'labelImage3')">
+            </div>
+        </div>
+
+        <div class="prepared-by">
+            <h2 class="section-title">Disediakan Oleh:</h2>
+            <div class="content">
+                <label for="preparedByName">Nama:</label>
+                <select id="preparedByName">
+                    <option value="Mohammad Aliff bin Othman">Mohammad Aliff bin Othman</option>
+                    <option value="Ahmad Farhan bin Selamat">Ahmad Farhan bin Selamat</option>
+                    <option value="Basirah Binti Othman">Basirah Binti Othman</option>
+                    <option value="Datu Dickwill Bin Datu Abidin">Datu Dickwill Bin Datu Abidin</option>
+                    <option value="Ermie Binti Eddy">Ermie Binti Eddy</option>
+                    <option value="Farell Binti Zaitol">Farell Binti Zaitol</option>
+                    <option value="Ghani Bin Maruji">Ghani Bin Maruji</option>
+                    <option value="Mohammad Hafiza Bin Hasni">Mohammad Hafiza Bin Hasni</option>
+                    <option value="Mohd Hasrul Bin Jakir">Mohd Hasrul Bin Jakir</option>
+                    <option value="Mohd Khairul Anwar Bin Rifin">Mohd Khairul Anwar Bin Rifin</option>
+                    <option value="Dr. Mohd Mahadzir Rahimi bin Mohamed Nawi">Dr. Mohd Mahadzir Rahimi bin Mohamed Nawi</option>
+                    <option value="Mohd Zul Fadlan Bin Abu Hassan">Mohd Zul Fadlan Bin Abu Hassan</option>
+                    <option value="Muhammad Asmawi Bin Awang">Muhammad Asmawi Bin Awang</option>
+                    <option value="Muhammad Azfar Bin Dolmat">Muhammad Azfar Bin Dolmat</option>
+                    <option value="Nurmiyati Binti Ab. Hamid">Nurmiyati Binti Ab. Hamid</option>
+                    <option value="Raindy Anduroh">Raindy Anduroh</option>
+                    <option value="Rianty binti Alik">Rianty binti Alik</option>
+                    <option value="Ronnie Bin Sinin">Ronnie Bin Sinin</option>
+                    <option value="Suzie Ambrong">Suzie Ambrong</option>
+                    <option value="Syukree Syah Bin Ag Besar">Syukree Syah Bin Ag Besar</option>
+                    <option value="Putri Hidayatul Istiqamah Husain">Putri Hidayatul Istiqamah Husain</option>
+                    <option value="Priscilla binti Freddy">Priscilla binti Freddy</option>
+                </select>
+            </div>
+            <div class="content">
+                <label for="preparedByPosition">Jawatan:</label>
+                <select id="preparedByPosition">
+                    <option value="Ketua Jabatan">Ketua Jabatan</option>
+                    <option value="Guru Kanan">Guru Kanan</option>
+                    <option value="Penyelaras Subjek">Penyelaras Subjek</option>
+                    <option value="Guru">Guru</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2025 MRSM Kota Kinabalu. Hak Cipta Terpelihara.</p>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk pratinjau gambar yang diunggah
+        function previewFile(input, imgId, labelId) {
+            const preview = document.getElementById(imgId);
+            const label = document.getElementById(labelId);
+            const file = input.files[0];
+            const reader = new FileReader();
+
+            reader.onloadend = function () {
+                preview.src = reader.result;
+                preview.style.display = 'block'; // Tampilkan gambar setelah diunggah
+                label.style.display = 'none'; // Sembunyikan label "Klik untuk Muat Naik"
+            }
+
+            if (file) {
+                reader.readAsDataURL(file); // Baca file sebagai URL data
+            } else {
+                preview.src = ""; // Kosongkan src gambar jika tidak ada file
+                preview.style.display = 'none'; // Sembunyikan gambar
+                label.style.display = 'block'; // Tampilkan kembali label
+            }
+        }
+
+        // Setel tanggal hari ini secara otomatis saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0'); // Tambah '0' di depan jika 1 digit
+            const day = String(today.getDate()).padStart(2, '0'); // Tambah '0' di depan jika 1 digit
+            document.getElementById('programDate').value = `${year}-${month}-${day}`;
+        });
+    </script>
+</body>
+</html>
